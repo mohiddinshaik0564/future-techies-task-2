@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Future Techies · home</title>
+  <!-- Font Awesome 6 (free) for clean icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f6f9fc 0%, #e9f2f9 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: #13294b;
+    }
+
+    /* modern gradient scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #d9e6f2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(145deg, #1e3c72, #2b5876);
+      border-radius: 20px;
+    }
+
+    /* header – glassmorphism + dynamic glow */
+    .header {
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.5);
+      box-shadow: 0 8px 32px rgba(0, 35, 70, 0.1), 0 0 0 1px rgba(0, 180, 255, 0.1) inset;
+      padding: 1rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(0, 160, 255, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      transition: all 0.2s;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(130deg, #0B2A4A, #20568a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 2px 10px rgba(0,150,255,0.3);
+    }
+
+    .logo i {
+      font-size: 2.2rem;
+      background: linear-gradient(45deg, #1f6e8c, #0e4b74);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 6px #a0d0ff);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #13294b;
+      font-size: 1.2rem;
+      padding: 0.4rem 0;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-links a i {
+      font-size: 1rem;
+      color: #1f6390;
+    }
+
+    .nav-links a:hover {
+      border-bottom-color: #0080ff;
+      color: #003366;
+      transform: translateY(-1px);
+      text-shadow: 0 2px 8px rgba(0,128,255,0.2);
+    }
+
+    .btn-join {
+      background: rgba(10, 40, 70, 0.8);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(0, 180, 255, 0.5);
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 12px 24px -10px #0a3366;
+      transition: 0.2s;
+      cursor: default;
+    }
+
+    .btn-join i {
+      color: #9fd3ff;
+    }
+
+    .btn-join:hover {
+      background: #0b3b5c;
+      border-color: #6ec3ff;
+      box-shadow: 0 18px 30px -8px #0055aa;
+      transform: scale(1.02);
+    }
+
+    /* main content – dynamic grid & eye catching */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3rem 5% 2rem 5%;
+      gap: 2rem;
+    }
+
+    .hero-text {
+      flex: 1 1 350px;
+      animation: floatIn 0.8s ease-out;
+    }
+
+    .hero-text .badge {
+      background: rgba(0, 153, 255, 0.15);
+      backdrop-filter: blur(5px);
+      padding: 0.3rem 1.3rem;
+      border-radius: 40px;
+      display: inline-block;
+      border: 1px solid rgba(0, 191, 255, 0.5);
+      font-weight: 600;
+      color: #0b4770;
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+      box-shadow: 0 0 20px #b3e0ff;
+    }
+
+    .hero-text h1 {
+      font-size: 3.7rem;
+      font-weight: 800;
+      line-height: 1.1;
+      background: linear-gradient(145deg, #0b2b44, #1f4e7a, #0d3557);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-text h1 i {
+      background: none;
+      color: #2266aa;
+      font-size: 3rem;
+      margin-right: 0.3rem;
+    }
+
+    .hero-text p {
+      font-size: 1.3rem;
+      color: #1e3a5f;
+      max-width: 550px;
+      margin-bottom: 2rem;
+      border-left: 5px solid #2f7eb6;
+      padding-left: 1.5rem;
+      background: rgba(255,255,255,0.3);
+      border-radius: 0 20px 20px 0;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .cta-primary, .cta-secondary {
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-size: 1.3rem;
+      font-weight: 600;
+      border: none;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      cursor: default;
+    }
+
+    .cta-primary {
+      background: linear-gradient(115deg, #102a41, #1c4b76);
+      color: white;
+      box-shadow: 0 18px 30px -10px #0b3550, 0 0 0 1px #7fc9ff inset;
+    }
+
+    .cta-primary i {
+      color: #b1e2ff;
+    }
+
+    .cta-primary:hover {
+      background: linear-gradient(115deg, #123a58, #1f5a8f);
+      transform: translateY(-5px);
+      box-shadow: 0 26px 35px -10px #09447c;
+    }
+
+    .cta-secondary {
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(10px);
+      color: #0a2f4a;
+      border: 2px solid rgba(0, 140, 255, 0.4);
+      box-shadow: 0 10px 20px -5px #afd4ff;
+    }
+
+    .cta-secondary:hover {
+      background: white;
+      border-color: #008cff;
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -8px #0077be;
+    }
+
+    .hero-visual {
+      flex: 1 1 300px;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .code-card {
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.6);
+      border-radius: 50px 50px 50px 50px;
+      padding: 2rem 2rem 2rem 2.5rem;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 40px 40px 60px -10px rgba(0,65,110,0.5), 0 0 0 1px rgba(0,198,255,0.4) inset;
+      transform: rotate(2deg);
+      transition: 0.3s;
+    }
+
+    .code-card:hover {
+      transform: rotate(0deg) scale(1.02);
+      box-shadow: 20px 30px 70px -5px #0073b3;
+    }
+
+    .code-line {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #163a5e;
+      padding: 0.7rem 0;
+      border-bottom: 1px dashed rgba(0,119,255,0.2);
+    }
+
+    .code-line i {
+      width: 30px;
+      color: #0088cc;
+      font-size: 1.4rem;
+    }
+
+    .glow-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #13d0ff;
+      box-shadow: 0 0 15px #00b7ff;
+      margin-left: auto;
+    }
+
+    /* featured / stats */
+    .stats-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      padding: 2rem 5%;
+      gap: 1rem;
+      background: rgba(255,255,255,0.4);
+      backdrop-filter: blur(8px);
+      margin: 2rem 5%;
+      border-radius: 80px;
+      border: 1px solid rgba(0, 174, 255, 0.4);
+    }
+
+    .stat-item {
+      text-align: center;
+      min-width: 130px;
+    }
+
+    .stat-item i {
+      font-size: 2.5rem;
+      background: linear-gradient(45deg, #105a80, #1c7eb3);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .stat-number {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #0c385b;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      color: #204f73;
+    }
+
+    /* spotlight / upcoming  (cards grid) */
+    .spotlight {
+      padding: 1.5rem 5% 4rem 5%;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .section-title i {
+      color: #1f70b0;
+      background: rgba(0,162,255,0.2);
+      padding: 0.6rem;
+      border-radius: 50%;
+    }
+
+    .card-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .tech-card {
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 191, 255, 0.3);
+      border-radius: 50px 20px 50px 20px;
+      padding: 2rem 1.5rem;
+      flex: 1 1 250px;
+      max-width: 300px;
+      transition: 0.25s ease;
+      box-shadow: 0 20px 35px -15px #20568a;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tech-card::after {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -30%;
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, #6fc9ff40, transparent 70%);
+      border-radius: 50%;
+      z-index: -1;
+    }
+
+    .tech-card:hover {
+      transform: translateY(-16px) scale(1.02);
+      border-color: #55ccff;
+      box-shadow: 0 30px 40px -10px #004080;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .tech-card i {
+      font-size: 2.8rem;
+      background: linear-gradient(45deg, #094067, #2b6c9e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .tech-card h3 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: #102b41;
+    }
+
+    .tech-card p {
+      color: #1f486b;
+      margin: 0.8rem 0 1.4rem 0;
+      font-size: 1rem;
+    }
+
+    .chip {
+      background: #ffffff50;
+      backdrop-filter: blur(4px);
+      border-radius: 30px;
+      padding: 0.3rem 1rem;
+      display: inline-block;
+      border: 1px solid #0099ff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #003d66;
+    }
+
+    /* footer – dynamic and cohesive */
+    .footer {
+      background: rgba(15, 35, 55, 0.8);
+      backdrop-filter: blur(8px);
+      color: #ecf9ff;
+      padding: 2.5rem 5% 2rem;
+      border-top: 2px solid #2e8acc;
+      margin-top: 2rem;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .footer-logo {
+      font-size: 2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: white;
+      text-shadow: 0 2px 10px #0084ff;
+    }
+
+    .social i {
+      font-size: 1.8rem;
+      margin: 0 0.8rem;
+      color: #bbdef5;
+      transition: 0.2s;
+    }
+
+    .social i:hover {
+      color: white;
+      text-shadow: 0 0 20px #6ec8ff;
+      transform: scale(1.2);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2.5rem;
+      opacity: 0.9;
+      font-size: 1rem;
+    }
+
+    /* animation */
+    @keyframes floatIn {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* responsive touches */
+    @media (max-width: 750px) {
+      .hero-text h1 { font-size: 2.8rem; }
+      .nav-links { gap: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <i class="fas fa-microchip"></i> 
+      <span>future<span style="font-weight:300;"> </span>techies</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#"><i class="fa-regular fa-compass"></i> play</a>
+      <a href="#"><i class="fa-regular fa-lightbulb"></i> labs</a>
+      <a href="#"><i class="fa-regular fa-calendar"></i> nexus</a>
+      <a href="#"><i class="fa-regular fa-user"></i> tribe</a>
+    </nav>
+    <div class="btn-join">
+      <i class="fas fa-rocket"></i> join the future
+    </div>
+  </header>
+
+  <main>
+    <!-- DYNAMIC HERO SECTION -->
+    <section class="hero">
+      <div class="hero-text">
+        <span class="badge"><i class="fa-regular fa-star" style="margin-right: 6px;"></i> global techie community</span>
+        <h1>
+          <i class="fas fa-bolt"></i> where <br>tomorrow's <span style="background: linear-gradient(145deg, #1c6390, #103956); -webkit-background-clip:text; background-clip:text; color:transparent;"> innovators</span> unite
+        </h1>
+        <p>
+          <i class="fa-regular fa-circle-check" style="color:#0070c0;"></i>  Join Future Techies — a dynamic hub of coders, creators & tech explorers. 
+        </p>
+        <div class="cta-group">
+          <span class="cta-primary"><i class="fas fa-arrow-right-to-bracket"></i> start building</span>
+          <span class="cta-secondary"><i class="fa-regular fa-hand-peace"></i> explore events</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="code-card">
+          <div class="code-line"><i class="fab fa-python"></i> <span>import future</span> <span class="glow-dot"></span></div>
+          <div class="code-line"><i class="fas fa-code"></i> <span>class Techie:</span> <span class="glow-dot"></span></div>
+          <div class="code-line"><i class="fas fa-database"></i> <span>data_science()</span> <span class="glow-dot"></span></div>
+          <div class="code-line"><i class="fas fa-cloud"></i> <span>deploy.ai</span> <span class="glow-dot"></span></div>
+          <div class="code-line"><i class="fas fa-robot"></i> <span>llm.brain()</span> <span class="glow-dot"></span></div>
+          <div style="margin-top: 1rem; color: #005c99;"><i class="fa-regular fa-message"></i> // think forward</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- stats / live counters (dynamic vibe) -->
+    <section class="stats-section">
+      <div class="stat-item"><i class="fas fa-users"></i> <div class="stat-number">3.2k</div> <div class="stat-label">global techies</div></div>
+      <div class="stat-item"><i class="fas fa-laptop-code"></i> <div class="stat-number">150+</div> <div class="stat-label">live projects</div></div>
+      <div class="stat-item"><i class="fas fa-globe"></i> <div class="stat-number">27</div> <div class="stat-label">chapters</div></div>
+      <div class="stat-item"><i class="fas fa-clock"></i> <div class="stat-number">24/7</div> <div class="stat-label">hacklab</div></div>
+    </section>
+
+    <!-- Spotlight / dynamic card grid : appealing -->
+    <section class="spotlight">
+      <div class="section-title">
+        <i class="fas fa-cubes"></i> 
+        <span>today's tech radars</span>
+      </div>
+      <div class="card-grid">
+        <div class="tech-card">
+          <i class="fas fa-brain"></i>
+          <h3>AI Lab</h3>
+          <p>neural builders · agent playground · prompt battles</p>
+          <span class="chip"><i class="fa-regular fa-fire"></i> 11 online</span>
+        </div>
+        <div class="tech-card">
+          <i class="fas fa-cubes"></i>
+          <h3>web3</h3>
+          <p>smart contracts, decentralized apis & zero‑knowledge</p>
+          <span class="chip"><i class="fa-regular fa-gem"></i> new</span>
+        </div>
+        <div class="tech-card">
+          <i class="fas fa-cloud-arrow-up"></i>
+          <h3>cloud natives</h3>
+          <p>kubernetes, serverless, edge computing</p>
+          <span class="chip"><i class="fa-regular fa-clock"></i> live now</span>
+        </div>
+        <div class="tech-card">
+          <i class="fas fa-shield-halved"></i>
+          <h3>cyber forge</h3>
+          <p>ethical hacking · defence · AI security</p>
+          <span class="chip"><i class="fa-regular fa-lock"></i> exclusive</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <i class="fas fa-satellite-dish"></i> future techies
+      </div>
+      <div class="social">
+        <i class="fab fa-github"></i>
+        <i class="fab fa-discord"></i>
+        <i class="fab fa-x-twitter"></i>
+        <i class="fab fa-linkedin"></i>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <i class="fa-regular fa-copyright"></i> 2025 FUTURE TECHIES — WHERE TOMORROW IS CODED TODAY.<br>
+      <span style="opacity:0.6;">crafted with <i class="fas fa-heart" style="color:#86d0ff;"></i> by the community</span>
+    </div>
+  </footer>
+
+  <!-- subtle micro-interaction: dynamic year (optional) but only css/html, no js needed -->
+</body>
+</html>
